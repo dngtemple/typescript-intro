@@ -1,15 +1,16 @@
 
 import './App.css'
+import { Routes,Route } from 'react-router-dom'
+
+import { LoginForm } from '@/pages/login'
 
 function App() {
 
-
   return (
     <>
-
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
+      <Routes>
+        <Route path='/' element={<LoginForm/>}/>
+      </Routes>
     </>
   )
 }
