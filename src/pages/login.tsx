@@ -46,10 +46,12 @@ export function LoginForm() {
   }
   return (
     <section className="flex h-screen w-screen items-center justify-center">
-    <div className="h-[50%] w-[30%] p-10 ">
-      {/* <ModeToggle/> */}
-    <Form {...form} className="flex gap-1">
-      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+    <img src="https://t4.ftcdn.net/jpg/02/04/10/37/360_F_204103708_fvMSQs4wodwYXLBrzWPUFlEb3pV9sRmO.jpg" className="w-[70%] h-full"/>
+    
+    <div className="w-[30%] h-full flex-col gap-2 flex items-center justify-center">
+      <h2 className="text-base text-[2rem]">Register</h2>
+    <Form {...form} >
+      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8 w-[70%]">
         <FormField
           control={form.control}
           name="username"
@@ -57,7 +59,7 @@ export function LoginForm() {
             <FormItem>
               <FormLabel>Username</FormLabel>
               <FormControl>
-                <Input placeholder="shadcn" {...field} />
+                <Input  placeholder="shadcn" {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -102,10 +104,10 @@ export function LoginForm() {
             </FormItem>
           )}
         />
-        <Button type="submit">Submit</Button>
+        <Button className="w-full" type="submit">Submit</Button>
       </form>
     </Form>
-    </div>
+   </div>
     </section>
   )
 }
