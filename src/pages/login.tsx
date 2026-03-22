@@ -1,9 +1,13 @@
 "use client"
-// import { ModeToggle } from "@/components/mode-toggle"
+import { GoogleAuthProvider, signInWithPopup } from "firebase/auth";
+import { auth } from "../../firebase";
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from "react-hook-form"
 import { z } from "zod"
-import { Phone } from "lucide-react"
+
+import {GlobeLock} from "lucide-react"
+import googleLogo from "@/assets/icons/google.png"
+import appleLogo from "@/assets/icons/apple.png"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -33,7 +37,20 @@ const formSchema = z.object({
 
 
 
+
+
 export function LoginForm() {
+  const provider = new GoogleAuthProvider();
+
+
+  const signInWithGoogle = async () => {
+  try {
+    const result = await signInWithPopup(auth, provider);
+    console.log(result.user);
+  } catch (error) {
+    console.error(error);
+  }
+};
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -46,18 +63,24 @@ export function LoginForm() {
   }
   return (
     <section className="flex h-screen w-screen items-center justify-center">
-    <img src="https://t4.ftcdn.net/jpg/02/04/10/37/360_F_204103708_fvMSQs4wodwYXLBrzWPUFlEb3pV9sRmO.jpg" className="w-[70%] h-full"/>
+    {/* <img src="https://t4.ftcdn.net/jpg/02/04/10/37/360_F_204103708_fvMSQs4wodwYXLBrzWPUFlEb3pV9sRmO.jpg" className="w-[50%] h-full"/> */}
     
-    <div className="w-[30%] h-full flex-col gap-2 flex items-center justify-center">
+    <div className="w-[30%] h-full flex-col gap-6 flex items-center justify-center">
       <h2 className="text-base text-[2rem]">Register</h2>
+
+      <div className="w-[70%] flex gap-2">
+        <Button onClick={signInWithGoogle} className="w-[49%]" variant="outline"><img src={googleLogo} alt="Google Logo" className="w-5 h-5 mr-2" /> Sign in with Google</Button>
+        <Button onClick={signInWithGoogle} className="w-[49%]" variant="outline"><img src={appleLogo} alt="Apple Logo" className="w-5 h-5 mr-2" /> Sign in with Apple</Button>
+      </div>
+
     <Form {...form} >
-      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8 w-[70%]">
-        <FormField
+      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8  w-[70%]">
+        <FormField 
           control={form.control}
           name="username"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Username</FormLabel>
+              <FormLabel className="text-xl">Username</FormLabel>
               <FormControl>
                 <Input  placeholder="shadcn" {...field} />
               </FormControl>
@@ -70,7 +93,7 @@ export function LoginForm() {
           name="phoneNumber"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Phone Number</FormLabel>
+              <FormLabel className="text-xl">Phone Number</FormLabel>
               <FormControl>
                 <Input placeholder="Phone number" {...field} />
               </FormControl>
@@ -83,7 +106,7 @@ export function LoginForm() {
           name="email"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Email</FormLabel>
+              <FormLabel className="text-xl">Email</FormLabel>
               <FormControl>
                 <Input placeholder="Email" {...field} />
               </FormControl>
@@ -96,7 +119,7 @@ export function LoginForm() {
           name="password"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Password</FormLabel>
+              <FormLabel className="text-xl">Password</FormLabel>
               <FormControl>
                 <Input placeholder="Password" {...field} />
               </FormControl>
@@ -104,7 +127,7 @@ export function LoginForm() {
             </FormItem>
           )}
         />
-        <Button className="w-full" type="submit">Submit</Button>
+        <Button className="w-full text-xl" size={"lg"} type="submit">Submit</Button>
       </form>
     </Form>
    </div>
