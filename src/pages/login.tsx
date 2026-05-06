@@ -127,7 +127,7 @@ export function LoginForm() {
             </FormItem>
           )}
         />
-        <Button className="w-full text-xl" size={"lg"} type="submit">Submit</Button>
+        <Button className="w-full text-xl bg-blue-400 p-4" size={"lg"} type="submit">Submit</Button>
       </form>
     </Form>
    </div>
